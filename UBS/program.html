@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Promo & Cash Back - Distributor v5</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e293b;
+            --secondary: #0f766e;
+            --accent: #f59e0b;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        header h1 {
+            font-size: 2.25rem;
+            color: var(--primary);
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.025em;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Calculator Card Styling */
+        .calc-card {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.3);
+        }
+
+        .calc-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #38bdf8;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #cbd5e1;
+        }
+
+        .form-group select, .form-group input {
+            padding: 0.85rem 1rem;
+            border-radius: 10px;
+            border: 1px solid #475569;
+            background-color: #334155;
+            color: white;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group select:focus, .form-group input:focus {
+            border-color: #38bdf8;
+        }
+
+        .calc-result {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .result-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .result-label {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .result-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #34d399;
+            font-family: monospace;
+        }
+
+        .result-note {
+            font-size: 0.85rem;
+            color: #fde047;
+            margin-top: 0.5rem;
+            grid-column: 1 / -1;
+        }
+
+        /* Section Cards */
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2.5rem;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            background: #1e293b;
+            color: white;
+            padding: 1.25rem 1.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            padding: 0.85rem 1rem;
+            border-bottom: 2px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        th:first-child { text-align: left; }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        td:last-child, th:last-child { border-right: none; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background-color: #f8fafc; }
+
+        .item-name { font-weight: 600; color: var(--primary); }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            text-align: center;
+        }
+
+        .badge-alt { background-color: #fef3c7; color: #d97706; }
+
+        .price {
+            font-weight: 700;
+            color: #0d9488;
+            font-family: monospace;
+            font-size: 1.05rem;
+            text-align: center;
+        }
+
+        .sub-unit {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: block;
+            font-weight: normal;
+        }
+
+        .note {
+            background-color: #fffbeb;
+            border-top: 1px dashed #fde68a;
+            padding: 0.85rem 1.25rem;
+            font-size: 0.85rem;
+            color: #92400e;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .note.warning {
+            background-color: #fef2f2;
+            border-top: 1px dashed #fecaca;
+            color: #991b1b;
+        }
+
+        .note::before { content: "💡"; font-size: 1rem; }
+        .note.warning::before { content: "⚠️"; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>📦 Katalog & Kalkulator Cash Back Promo</h1>
+        <p>Kalkulator dinamis mengikuti berapapun jumlah pengambilan (dimulai dari 0).</p>
+    </header>
+
+    <!-- INTERACTIVE CALCULATOR -->
+    <div class="calc-card">
+        <h2>🧮 Kalkulator Dinamis Cash Back</h2>
+        <div class="calc-grid">
+            <div class="form-group">
+                <label for="calc-item">Pilih Produk / Kategori</label>
+                <select id="calc-item" onchange="updateCalculator()">
+                    <optgroup label="Kompas 1">
+                        <option value="kompas_sshp">SSHP 36 (247gr)</option>
+                        <option value="kompas_cream">Cream Crackers 36 (248gr)</option>
+                        <option value="kompas_sandwich">Sandwich Cream 42</option>
+                    </optgroup>
+                    <optgroup label="Pegasus">
+                        <option value="pegasus_megaring">Mega Ring Tarlet 120gr</option>
+                        <option value="pegasus_mariesusu">Marie Susu 198gr</option>
+                    </optgroup>
+                    <optgroup label="Serbu">
+                        <option value="serbu_all">Serbu Series</option>
+                    </optgroup>
+                    <optgroup label="Sincan">
+                        <option value="sincan_cocopuff">Coco Puff 36</option>
+                    </optgroup>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="calc-segment">Segmen Pembeli</label>
+                <select id="calc-segment" onchange="updateCalculator()">
+                    <option value="grosir">Semi Grosir / Grosir / Big Grosir</option>
+                    <option value="retail">Retail / GMM</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="calc-qty">Jumlah Pengambilan (Karton/CRT)</label>
+                <input type="number" id="calc-qty" value="0" min="0" max="10000" oninput="updateCalculator()">
+            </div>
+        </div>
+
+        <div class="calc-result">
+            <div class="result-item">
+                <span class="result-label">Tier / Status Promo</span>
+                <span id="res-tier" style="font-size: 1.1rem; font-weight: 700; color: #38bdf8;">-</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Cash Back Per Satuan</span>
+                <span id="res-rate" class="result-value">Rp 0</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Total Potongan Cash Back</span>
+                <span id="res-total" class="result-value" style="color: #f59e0b;">Rp 0</span>
+            </div>
+            <div id="res-note" class="result-note"></div>
+        </div>
+    </div>
+
+    <!-- KOMPAS 1 -->
+    <div class="section-card">
+        <div class="section-header"><h2>Kompas 1</h2></div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 30%;">ITEM</th>
+                        <th style="width: 20%;">PENGAMBILAN</th>
+                        <th style="width: 25%;">CASH BACK PER (Bag / Pcs)</th>
+                        <th style="width: 25%;">CASH BACK PER (CRT)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="item-name">SSHP 36 (247gr)</td>
+                        <td style="text-align: center;"><span class="badge">2 s/d 11 CRT</span></td>
+                        <td style="text-align: center;">BAG / 6 <br><span class="price">500</span></td>
+                        <td style="text-align: center;">CRT / 1 <br><span class="sub-unit" style="color:var(--text-muted);">-</span></td>
+                    </tr>
+                    <tr>
+                        <td class="item-name">Cream Crackers 36 (248gr)</td>
+                        <td style="text-align: center;"><span class="badge">12 s/d 179 Bag (≈ 2-30 CRT)</span></td>
+                        <td style="text-align: center;">BAG / 6 <br><span class="price">600</span></td>
+                        <td style="text-align: center;">CRT / 2 <br><span class="price">3.600</span></td>
+                    </tr>
+                    <tr>
+                        <td class="item-name">Sandwich Cream 42</td>
+                        <td style="text-align: center;"><span class="badge badge-alt">180 Bag UP (≥ 30 CRT)</span></td>
+                        <td style="text-align: center;">BAG / 6 <br><span class="price">700</span></td>
+                        <td style="text-align: center;">CRT / 30 <br><span class="price">4.200</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="note">Program on faktur dan berlaku kelipatan - Boleh Mix Variant sesuai kategori</div>
+    </div>
+
+    <!-- PEGASUS -->
+    <div class="section-card">
+        <div class="section-header"><h2>Pegasus</h2></div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 30%;">ITEM</th>
+                        <th style="width: 20%;">PENGAMBILAN</th>
+                        <th style="width: 25%;">CASH BACK PER</th>
+                        <th style="width: 25%;">CASH BACK PER</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="item-name">MEGA RING TARLET 120GR</td>
+                        <td style="text-align: center;"><span class="badge">3 s/d 23 CRT</span></td>
+                        <td style="text-align: center;">PCS <br><span class="price">100</span></td>
+                        <td style="text-align: center;">CRT <br><span class="sub-unit" style="color:var(--text-muted);">-</span></td>
+                    </tr>
+                    <tr>
+                        <td class="item-name" rowspan="2">MARIE SUSU 198GR</td>
+                        <td style="text-align: center;"><span class="badge">24 s/d 71 CRT</span></td>
+                        <td style="text-align: center;">PCS <br><span class="price">150</span></td>
+                        <td style="text-align: center;">CRT <br><span class="price">3.600</span></td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: center;"><span class="badge badge-alt">72 CRT UP</span></td>
+                        <td style="text-align: center;">PCS <br><span class="price">200</span></td>
+                        <td style="text-align: center;">CRT <br><span class="price">14.400</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="note">Program on faktur dan berlaku kelipatan</div>
+    </div>
+
+    <!-- SERBU -->
+    <div class="section-card">
+        <div class="section-header"><h2>Serbu</h2></div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 30%;">ITEM</th>
+                        <th style="width: 20%;">PENGAMBILAN</th>
+                        <th style="width: 25%;">CASH BACK PER</th>
+                        <th style="width: 25%;">CASH BACK PER</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="item-name">Serbu Series (Mix/Single)</td>
+                        <td style="text-align: center; vertical-align: middle;">
+                            <div style="margin-bottom: 0.8rem;"><span class="badge">2 s/d 8 CRT</span></div>
+                            <div style="margin-bottom: 0.8rem;"><span class="badge">9 s/d 44 CRT</span></div>
+                            <div><span class="badge badge-alt">45 CRT UP</span></div>
+                        </td>
+                        <td style="text-align: center; vertical-align: middle;">
+                            <div style="margin-bottom: 0.8rem;">BAG / 9 <br><span class="price">200</span></div>
+                            <div style="margin-bottom: 0.8rem;">BAG / 9 <br><span class="price">400</span></div>
+                            <div>BAG / 9 <br><span class="price">600</span></div>
+                        </td>
+                        <td style="text-align: center; vertical-align: middle;">
+                            <div style="margin-bottom: 0.8rem;">CRT <br><span class="sub-unit">-</span></div>
+                            <div style="margin-bottom: 0.8rem;">CRT <br><span class="price">3.600</span></div>
+                            <div>CRT <br><span class="price">5.400</span></div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="note">Program on faktur dan berlaku kelipatan</div>
+    </div>
+
+    <!-- SINCAN -->
+    <div class="section-card">
+        <div class="section-header"><h2>Sincan</h2></div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 35%;">ITEM</th>
+                        <th style="width: 20%;">PENGAMBILAN</th>
+                        <th style="width: 15%;">CASH BACK PER</th>
+                        <th style="width: 15%;">NOMINAL</th>
+                        <th style="width: 15%;">SEGMENT</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="item-name" rowspan="3">Coco Puff 36</td>
+                        <td style="text-align: center;"><span class="badge">1 s/d 2 CRT (Retail)</span></td>
+                        <td style="text-align: center;">BAG / 6</td>
+                        <td class="price">1.000</td>
+                        <td><span style="font-size:0.85rem; color:var(--text-muted);">Retail/GMM</span></td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: center;"><span class="badge">1 s/d 2 CRT</span></td>
+                        <td style="text-align: center;">CRT</td>
+                        <td class="price">3.000</td>
+                        <td rowspan="2" style="font-weight: 600; color: #1e293b; font-size: 0.85rem;">Grosir</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: center;"><span class="badge badge-alt">3 CRT UP</span></td>
+                        <td style="text-align: center;">CRT</td>
+                        <td class="price">4.000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="note warning">Khusus Retail: Pengambilan diatas 2 karton tidak mendapatkan promo (maksimal 12 bag / 2 crt).</div>
+    </div>
+
+</div>
+
+<script>
+function formatRupiah(angka) {
+    return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(angka);
+}
+
+function updateCalculator() {
+    const item = document.getElementById('calc-item').value;
+    const segment = document.getElementById('calc-segment').value;
+    const qtyCrt = parseFloat(document.getElementById('calc-qty').value);
+
+    let tierText = "-";
+    let ratePerUnit = 0;
+    let totalCashback = 0;
+    let noteText = "";
+
+    if (isNaN(qtyCrt) || qtyCrt <= 0) {
+        document.getElementById('res-tier').innerText = "0 Karton (Belum ada pengambilan)";
+        document.getElementById('res-rate').innerText = formatRupiah(0);
+        document.getElementById('res-total').innerText = formatRupiah(0);
+        document.getElementById('res-note').innerText = "💡 Masukkan jumlah karton untuk melihat perhitungan potongan cash back secara otomatis.";
+        return;
+    }
+
+    // --- SINCAN ---
+    if (item === 'sincan_cocopuff') {
+        if (segment === 'retail') {
+            if (qtyCrt > 2) {
+                tierText = "Melebihi Batas Retail (> 2 CRT)";
+                ratePerUnit = 0;
+                totalCashback = 0;
+                noteText = "⚠️ Khusus Retail: Pengambilan diatas 2 karton tidak mendapatkan promo.";
+            } else {
+                tierText = "Retail / GMM (Max 2 CRT)";
+                ratePerUnit = 1000 * 6; // Per karton (6 bag x 1000)
+                totalCashback = qtyCrt * ratePerUnit;
+                noteText = "💡 Dihitung per karton (Rp 6.000 / CRT atau Rp 1.000 / bag).";
+            }
+        } else {
+            if (qtyCrt >= 3) {
+                tierText = "3 Karton UP";
+                ratePerUnit = 4000;
+                totalCashback = qtyCrt * ratePerUnit;
+                noteText = "🎉 Memenuhi syarat tier 3 karton ke atas (Rp 4.000 / karton).";
+            } else {
+                tierText = "1 s/d 2 Karton";
+                ratePerUnit = 3000;
+                totalCashback = qtyCrt * ratePerUnit;
+                noteText = "💡 Ambil minimal 3 karton untuk mendapatkan cash back Rp 4.000 / karton.";
+            }
+        }
+    }
+    // --- KOMPAS 1: SSHP 36 ---
+    else if (item === 'kompas_sshp') {
+        if (qtyCrt >= 2) {
+            tierText = "2 Karton UP";
+            ratePerUnit = 500 * 6; // Rp 500 per bag x 6 bag = Rp 3.000 per karton
+            totalCashback = qtyCrt * ratePerUnit;
+            noteText = "💡 Program on faktur (Rp 3.000 / karton atau Rp 500 / bag).";
+        } else {
+            tierText = "Dibawah Minimum (< 2 CRT)";
+            ratePerUnit = 0;
+            totalCashback = 0;
+            noteText = "⚠️ Minimal pengambilan 2 karton untuk mendapatkan cash back.";
+        }
+    }
+    // --- KOMPAS 1: CREAM CRACKERS 36 ---
+    else if (item === 'kompas_cream') {
+        let totalBags = qtyCrt * 6;
+        if (totalBags >= 12) {
+            tierText = "12 Bag UP (≥ 2 CRT)";
+            ratePerUnit = 3600; // per karton
+            totalCashback = qtyCrt * ratePerUnit;
+            noteText = "🎉 Memenuhi syarat cash back karton (Rp 3.600 / CRT).";
+        } else {
+            tierText = "Dibawah Minimum (< 12 Bag / 2 CRT)";
+            ratePerUnit = 0;
+            totalCashback = 0;
+            noteText = "⚠️ Minimal pengambilan 2 karton (12 bag) untuk mendapatkan cash back.";
+        }
+    }
+    // --- KOMPAS 1: SANDWICH CREAM 42 ---
+    else if (item === 'kompas_sandwich') {
+        if (qtyCrt >= 30) {
+            tierText = "30 Karton UP (180 Bag UP)";
+            ratePerUnit = 4200; // Rp 4.200 per karton
+            totalCashback = qtyCrt * ratePerUnit;
+            noteText = "🔥 Selamat! Masuk tier tertinggi cash back karton (Rp 4.200 / CRT).";
+        } else if (qtyCrt > 0) {
+            tierText = "Dibawah 30 Karton (< 180 Bag)";
+            ratePerUnit = 700 * 6; // Rp 700 per bag x 6 = Rp 4.200 per karton (dihitung per bag)
+            totalCashback = (qtyCrt * 6) * 700;
+            noteText = "💡 Cash back dihitung per bag (Rp 700 / bag). Capai 30 karton (180 bag) untuk mendapatkan rate khusus.";
+        } else {
+            tierText = "0 Karton";
+            ratePerUnit = 0;
+            totalCashback = 0;
+        }
+    }
+    // --- PEGASUS: MEGA RING TARLET ---
+    else if (item === 'pegasus_megaring') {
+        if (qtyCrt >= 3) {
+            tierText = "3 Karton UP";
+            ratePerUnit = 100 * 24; // Rp 100 per pcs x 24 pcs = Rp 2.400 / CRT
+            totalCashback = qtyCrt * ratePerUnit;
+            noteText = "💡 Cash back Rp 100 per pcs (Rp 2.400 / CRT).";
+        } else {
+            tierText = "Dibawah Minimum (< 3 CRT)";
+            ratePerUnit = 0;
+            totalCashback = 0;
+            noteText = "⚠️ Minimal pengambilan 3 karton untuk mendapatkan cash back.";
+        }
+    }
+    // --- PEGASUS: MARIE SUSU ---
+    else if (item === 'pegasus_mariesusu') {
+        if (qtyCrt >= 72) {
+            tierText = "72 Karton UP (Tier Tertinggi)";
+            ratePerUnit = 14400; // per crt
+            totalCashback = qtyCrt * ratePerUnit;
+            noteText = "🔥 Tier Tertinggi! Cash back Rp 14.400 / CRT.";
+        } else if (qtyCrt >= 24) {
+            tierText = "24 s/d 71 Karton (Tier Menengah)";
+            ratePerUnit = 3600; // per crt
+            totalCashback = qtyCrt * ratePerUnit;
+            noteText = "🎉 Memenuhi syarat tier menengah (Cash back Rp 3.600 / CRT).";
+        } else {
+            tierText = "Dibawah 24 Karton (< 24 CRT)";
+            ratePerUnit = 0;
+            totalCashback = 0;
+            noteText = "💡 Ambil minimal 24 karton untuk mendapatkan cash back Rp 3.600 / CRT.";
+        }
+    }
+    // --- SERBU SERIES ---
+    else if (item === 'serbu_all') {
+        if (qtyCrt >= 45) {
+            tierText = "45 Karton UP (Tier Tinggi)";
+            ratePerUnit = 5400; // per crt
+            totalCashback = qtyCrt * ratePerUnit;
+            noteText = "🔥 Selamat! Masuk tier tertinggi cash back Rp 5.400 / CRT.";
+        } else if (qtyCrt >= 9) {
+            tierText = "9 s/d 44 Karton (Tier Standar)";
+            ratePerUnit = 3600; // per crt
+            totalCashback = qtyCrt * ratePerUnit;
+            noteText = "🎉 Memenuhi syarat cash back Rp 3.600 / CRT.";
+        } else if (qtyCrt >= 2) {
+            tierText = "2 s/d 8 Karton (Tier Awal)";
+            ratePerUnit = 200 * 9; // Rp 200 per bag x 9 bag = Rp 1.800 per crt
+            totalCashback = qtyCrt * ratePerUnit;
+            noteText = "💡 Cash back dihitung per bag (Rp 200 / bag). Capai 9 karton untuk upgrade ke cash back karton.";
+        } else {
+            tierText = "Dibawah Minimum (< 2 CRT)";
+            ratePerUnit = 0;
+            totalCashback = 0;
+            noteText = "⚠️ Minimal pengambilan 2 karton untuk mendapatkan promo Serbu.";
+        }
+    }
+
+    document.getElementById('res-tier').innerText = tierText;
+    document.getElementById('res-rate').innerText = formatRupiah(ratePerUnit) + " / CRT";
+    document.getElementById('res-total').innerText = formatRupiah(totalCashback);
+    document.getElementById('res-note').innerText = noteText;
+}
+
+window.onload = function() {
+    document.getElementById('calc-qty').value = 0;
+    updateCalculator();
+};
+</script>
+
+</body>
+</html>

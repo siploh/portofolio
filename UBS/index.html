@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>UIP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- PWA Manifest & Meta Tags -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#dc2626">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="https://unibis.co.id/wp-content/uploads/2022/07/unibis-logo.png">
+
+<!-- Font & Icon -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+  --red: #dc2626;
+  --red-dark: #991b1b;
+  --white: #ffffff;
+  --dark: #1e293b;
+  --bg-gradient: linear-gradient(135deg, #fef2f2, #f8fafc);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background: var(--bg-gradient);
+  min-height:100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== LOGIN CONTAINER ===== */
+.login-container {
+  width: 100%;
+  max-width: 400px;
+  background: var(--white);
+  padding: 40px 30px;
+  border-radius: 24px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+  border: 1px solid #fee2e2;
+  text-align: center;
+}
+
+.login-header h1 {
+  font-size: 26px;
+  color: var(--red);
+  margin: 0 0 8px 0;
+}
+
+.login-header p {
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  border-color: var(--red);
+}
+
+.btn-login {
+  width: 100%;
+  background: var(--red);
+  color: var(--white);
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 10px;
+}
+
+.btn-login:hover {
+  background: var(--red-dark);
+}
+
+.login-error {
+  color: var(--red);
+  font-size: 12px;
+  margin-top: 12px;
+  display: none;
+}
+
+/* ===== APP CONTAINER (Hidden by Default) ===== */
+.app-container {
+  width: 100%;
+  max-width: 1100px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 30px 20px;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ===== HEADER & MENU STYLES ===== */
+.app-header {
+  text-align: center;
+  margin-bottom: 35px;
+  position: relative;
+}
+
+.logout-btn-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+  gap: 8px;
+}
+
+.btn-logout {
+  background: transparent;
+  border: 1px solid var(--red);
+  color: var(--red);
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-logout:hover {
+  background: var(--red);
+  color: var(--white);
+}
+
+.btn-secondary-action {
+  border-color: #64748b;
+  color: #64748b;
+}
+
+.btn-secondary-action:hover {
+  background: #64748b;
+  color: var(--white);
+}
+
+.app-header h1 {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--red);
+  margin: 0;
+}
+
+.app-header .subtitle {
+  color: #64748b;
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.menu-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+.menu-link{
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.menu-box{
+  background: var(--white);
+  border: 1px solid #fee2e2;
+  border-radius: 20px;
+  padding: 24px 16px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+  transition: all 0.3s cubic-bezier(.4,0,.2,1);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.menu-box:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(220, 38, 38, 0.12);
+  border-color: var(--red);
+}
+
+.menu-box i{
+  font-size: 36px;
+  margin-bottom: 12px;
+  color: var(--red);
+}
+
+.menu-box h3{
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.menu-box p{
+  margin: 6px 0 0 0;
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* Kelas untuk menyembunyikan menu berdasarkan role */
+.menu-hidden {
+  display: none !important;
+}
+
+/* ===== POPUP MODAL ===== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-content {
+  background: var(--white);
+  padding: 30px;
+  border-radius: 24px;
+  width: 90%;
+  max-width: 400px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  position: relative;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-header h3 {
+  margin: 0;
+  color: var(--dark);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.close-btn {
+  background: #f1f5f9;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 14px;
+  color: #64748b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-btn:hover {
+  background: #fee2e2;
+  color: var(--red);
+}
+
+/* ===== MODAL KONFIRMASI KELUAR ===== */
+.logout-modal-content {
+  background: var(--white);
+  padding: 30px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 380px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.logout-modal-content i {
+  font-size: 45px;
+  color: var(--red);
+  margin-bottom: 15px;
+}
+
+.logout-modal-content h3 {
+  margin: 0 0 10px 0;
+  color: var(--dark);
+  font-size: 18px;
+}
+
+.logout-modal-content p {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.logout-modal-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-modal-no, .btn-modal-yes {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.2s;
+}
+
+.btn-modal-no {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.btn-modal-no:hover {
+  background: #e2e8f0;
+}
+
+.btn-modal-yes {
+  background: var(--red);
+  color: var(--white);
+}
+
+.btn-modal-yes:hover {
+  background: var(--red-dark);
+}
+
+@media(max-width: 1024px) {
+  .menu-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media(max-width: 768px) {
+  .app-container { padding: 20px 15px; }
+  .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+}
+@media(max-width: 480px) {
+  .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .modal-content { width: 95%; padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== FORM LOGIN ===== -->
+<div class="login-container" id="loginCard">
+  <div class="login-header">
+    <h1>UNIBIS</h1>
+    <p>Silakan login untuk mengakses sistem</p>
+  </div>
+  <form id="loginForm">
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="username" name="username" autocomplete="username" required placeholder="Masukkan username">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="password" name="current-password" autocomplete="current-password" required placeholder="Masukkan password">
+    </div>
+    <button type="submit" class="btn-login" id="loginBtn">Masuk</button>
+    <div class="login-error" id="loginError">Username atau password salah!</div>
+  </form>
+</div>
+
+<!-- ===== APP CONTAINER (DASHBOARD) ===== -->
+<div class="app-container" id="appContainer">
+  <div>
+    <div class="app-header">
+      <div class="logout-btn-container">
+        <button class="btn-logout btn-secondary-action" id="changePasswordBtn">
+          <i class="fas fa-key"></i> Ganti Password
+        </button>
+        <button class="btn-logout" id="logoutBtn">
+          <i class="fas fa-sign-out-alt"></i> Keluar
+        </button>
+      </div>
+      <h1>UNIBIS</h1>
+      <div class="subtitle">Selamat Datang (<span id="userWelcome"></span>) - <span id="userRoleText" style="text-transform: uppercase; font-weight: 600;"></span></div>
+    </div>
+
+    <!-- Menu Utama & Cabang -->
+    <div class="menu-grid">
+      <!-- Menu Umum (Dapat diakses semua user yang login) -->
+      <a href="katalog.html" class="menu-link" data-public="true">
+        <div class="menu-box">
+          <i class="fas fa-book-open"></i>
+          <h3>Katalog</h3>
+          <p>katalog.html</p>
+        </div>
+      </a>
+
+      <a href="mail.html" class="menu-link" data-public="true">
+        <div class="menu-box">
+          <i class="fas fa-envelope"></i>
+          <h3>Mail</h3>
+          <p>mail.html</p>
+        </div>
+      </a>
+
+      <a href="program.html" class="menu-link" data-public="true">
+        <div class="menu-box">
+          <i class="fas fa-bullhorn"></i>
+          <h3>Program</h3>
+          <p>program.html</p>
+        </div>
+      </a>
+
+      <!-- Menu Cabang -->
+      <a href="Langsa.html" class="menu-link" data-page="Langsa.html">
+        <div class="menu-box">
+          <i class="fas fa-map-marker-alt"></i>
+          <h3>Langsa</h3>
+          <p>Langsa.html</p>
+        </div>
+      </a>
+
+      <a href="Lhokseumawe.html" class="menu-link" data-page="Lhokseumawe.html">
+        <div class="menu-box">
+          <i class="fas fa-map-marker-alt"></i>
+          <h3>Lhokseumawe</h3>
+          <p>Lhokseumawe.html</p>
+        </div>
+      </a>
+
+      <a href="Bireun.html" class="menu-link" data-page="Bireun.html">
+        <div class="menu-box">
+          <i class="fas fa-map-marker-alt"></i>
+          <h3>Bireun</h3>
+          <p>Bireun.html</p>
+        </div>
+      </a>
+
+      <a href="Sigli.html" class="menu-link" data-page="Sigli.html">
+        <div class="menu-box">
+          <i class="fas fa-map-marker-alt"></i>
+          <h3>Sigli</h3>
+          <p>Sigli.html</p>
+        </div>
+      </a>
+
+      <a href="BandaAceh.html" class="menu-link" data-page="BandaAceh.html">
+        <div class="menu-box">
+          <i class="fas fa-map-marker-alt"></i>
+          <h3>BandaAceh</h3>
+          <p>BandaAceh.html</p>
+        </div>
+      </a>
+
+      <a href="Blangpidie.html" class="menu-link" data-page="Blangpidie.html">
+        <div class="menu-box">
+          <i class="fas fa-map-marker-alt"></i>
+          <h3>Blangpidie</h3>
+          <p>Blangpidie.html</p>
+        </div>
+      </a>
+
+      <a href="Meulaboh.html" class="menu-link" data-page="Meulaboh.html">
+        <div class="menu-box">
+          <i class="fas fa-map-marker-alt"></i>
+          <h3>Meulaboh</h3>
+          <p>Meulaboh.html</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div style="text-align: center; font-size: 11px; color: #94a3b8; margin-top: 30px;">
+    &copy; 2026 UNIBIS. All rights reserved.
+  </div>
+</div>
+
+<!-- ===== POPUP MODAL GANTI PASSWORD ===== -->
+<div class="modal-overlay" id="changePasswordModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Ganti Password</h3>
+      <button class="close-btn" id="closePasswordModal"><i class="fas fa-times"></i></button>
+    </div>
+    <form id="changePasswordForm">
+      <div class="form-group">
+        <label>Password Lama</label>
+        <input type="password" id="oldPassword" required placeholder="Masukkan password lama">
+      </div>
+      <div class="form-group">
+        <label>Password Baru</label>
+        <input type="password" id="newPassword" required placeholder="Masukkan password baru">
+      </div>
+      <div class="form-group">
+        <label>Konfirmasi Password Baru</label>
+        <input type="password" id="confirmPassword" required placeholder="Ulangi password baru">
+      </div>
+      <div class="login-error" id="passwordError" style="margin-bottom: 12px; display: none;"></div>
+      <button type="submit" class="btn-login" id="submitPasswordBtn">Simpan Password</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== POPUP MODAL KONFIRMASI KELUAR ===== -->
+<div class="modal-overlay" id="logoutConfirmModal">
+  <div class="logout-modal-content">
+    <i class="fas fa-question-circle"></i>
+    <h3>Konfirmasi Keluar</h3>
+    <p>Apakah Anda ingin keluar?</p>
+    <div class="logout-modal-actions">
+      <button class="btn-modal-no" id="cancelLogoutBtn">Tidak</button>
+      <button class="btn-modal-yes" id="confirmLogoutBtn">Ya</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby-hW15CPGT0h1Xx_0kpnw8m7vy-Dw2DLxYsFdVXB0X0mt-TqjD4G33SwDyy3olufOi/exec';
+
+  const FULL_ACCESS_ROLES = ['admin', 'hba', 'hbn'];
+
+  const ALL_BRANCH_PAGES = [
+    'langsa.html',
+    'lhokseumawe.html',
+    'bireun.html',
+    'sigli.html',
+    'bandaaceh.html',
+    'blangpidie.html',
+    'meulaboh.html'
+  ];
+
+  const ROLE_PERMISSIONS = {
+    admin: { fullAccess: true, pages: ALL_BRANCH_PAGES },
+    hba: { fullAccess: true, pages: ALL_BRANCH_PAGES },
+    hbn: { fullAccess: true, pages: ALL_BRANCH_PAGES },
+    hbs1: { fullAccess: false, pages: ['langsa.html'] },
+    hbs2: { fullAccess: false, pages: ['lhokseumawe.html', 'bireun.html'] },
+    hbs3: { fullAccess: false, pages: ['meulaboh.html', 'blangpidie.html'] }
+  };
+
+  const loginCard = document.getElementById('loginCard');
+  const appContainer = document.getElementById('appContainer');
+  const loginForm = document.getElementById('loginForm');
+  const loginBtn = document.getElementById('loginBtn');
+  const loginError = document.getElementById('loginError');
+  const userWelcome = document.getElementById('userWelcome');
+  const userRoleText = document.getElementById('userRoleText');
+  const logoutBtn = document.getElementById('logoutBtn');
+  const logoutConfirmModal = document.getElementById('logoutConfirmModal');
+  const cancelLogoutBtn = document.getElementById('cancelLogoutBtn');
+  const confirmLogoutBtn = document.getElementById('confirmLogoutBtn');
+
+  function resolvePermissions(role, fullAccess, allowedPages) {
+    const normalizedRole = String(role || '').trim().toLowerCase();
+
+    if (FULL_ACCESS_ROLES.includes(normalizedRole) || fullAccess === true || fullAccess === 'true') {
+      return {
+        fullAccess: true,
+        pages: ALL_BRANCH_PAGES
+      };
+    }
+
+    const fallback = ROLE_PERMISSIONS[normalizedRole] || { fullAccess: false, pages: [] };
+    if (Array.isArray(allowedPages) && allowedPages.length > 0) {
+      return {
+        fullAccess: false,
+        pages: allowedPages.map(p => String(p).trim().toLowerCase())
+      };
+    }
+
+    return {
+      fullAccess: false,
+      pages: fallback.pages
+    };
+  }
+
+  function applyRolePermissions(role, fullAccess, allowedPages) {
+    const perm = resolvePermissions(role, fullAccess, allowedPages);
+
+    const allLinks = document.querySelectorAll('.menu-link');
+    allLinks.forEach(link => {
+      if (link.getAttribute('data-public') === 'true') {
+        link.classList.remove('menu-hidden');
+        return;
+      }
+
+      const page = String(link.getAttribute('data-page') || '').trim().toLowerCase();
+      const canAccess = perm.fullAccess || perm.pages.includes('*') || perm.pages.includes(page);
+      if (canAccess) {
+        link.classList.remove('menu-hidden');
+      } else {
+        link.classList.add('menu-hidden');
+      }
+    });
+  }
+
+  function executeLogout() {
+    logoutConfirmModal.classList.remove('active');
+    sessionStorage.removeItem('unibis_logged_in');
+    sessionStorage.removeItem('unibis_nama');
+    sessionStorage.removeItem('unibis_role');
+    sessionStorage.removeItem('unibis_full_access');
+    sessionStorage.removeItem('unibis_allowed_pages');
+    sessionStorage.removeItem('unibis_username_key');
+
+    appContainer.style.display = 'none';
+    loginCard.style.display = 'block';
+
+    document.getElementById('username').value = '';
+    document.getElementById('password').value = '';
+  }
+
+  const savedLoggedIn = sessionStorage.getItem('unibis_logged_in') === 'true';
+  const savedName = sessionStorage.getItem('unibis_nama');
+  const savedRole = sessionStorage.getItem('unibis_role');
+
+  if (savedLoggedIn && savedName && savedName !== 'undefined' && savedRole && savedRole !== 'undefined') {
+    loginCard.style.display = 'none';
+    appContainer.style.display = 'flex';
+    const savedFullAccess = sessionStorage.getItem('unibis_full_access') === 'true';
+    let savedAllowedPages = [];
+    try {
+      savedAllowedPages = JSON.parse(sessionStorage.getItem('unibis_allowed_pages') || '[]');
+    } catch (e) {
+      savedAllowedPages = [];
+    }
+
+    userWelcome.innerText = savedName;
+    userRoleText.innerText = savedRole;
+    applyRolePermissions(savedRole, savedFullAccess, savedAllowedPages);
+    setupBackToExit();
+  } else {
+    executeLogout();
+  }
+
+  loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+
+    loginBtn.innerText = 'Memproses...';
+    loginBtn.disabled = true;
+    loginError.style.display = 'none';
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify({ action: 'login', username: username, password: password })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.status === 'success') {
+        const userRole = String(data.role || '').trim().toLowerCase();
+        const userNama = String(data.nama || username).trim();
+        const perm = resolvePermissions(userRole, data.fullAccess, data.allowedPages);
+
+        sessionStorage.setItem('unibis_logged_in', 'true');
+        sessionStorage.setItem('unibis_nama', userNama);
+        sessionStorage.setItem('unibis_role', userRole);
+        sessionStorage.setItem('unibis_full_access', String(perm.fullAccess));
+        sessionStorage.setItem('unibis_allowed_pages', JSON.stringify(perm.pages));
+        sessionStorage.setItem('unibis_username_key', username);
+
+        loginCard.style.display = 'none';
+        appContainer.style.display = 'flex';
+        userWelcome.innerText = userNama;
+        userRoleText.innerText = userRole;
+
+        applyRolePermissions(userRole, perm.fullAccess, perm.pages);
+        setupBackToExit();
+      } else {
+        loginError.innerText = data.message;
+        loginError.style.display = 'block';
+      }
+    })
+    .catch(err => {
+      loginError.innerText = 'Gagal terhubung ke server database.';
+      loginError.style.display = 'block';
+    })
+    .finally(() => {
+      loginBtn.innerText = 'Masuk';
+      loginBtn.disabled = false;
+    });
+  });
+
+  logoutBtn.addEventListener('click', () => {
+    logoutConfirmModal.classList.add('active');
+  });
+
+  cancelLogoutBtn.addEventListener('click', () => {
+    logoutConfirmModal.classList.remove('active');
+  });
+
+  logoutConfirmModal.addEventListener('click', (e) => {
+    if (e.target === logoutConfirmModal) {
+      logoutConfirmModal.classList.remove('active');
+    }
+  });
+
+  confirmLogoutBtn.addEventListener('click', () => {
+    executeLogout();
+  });
+
+  function setupBackToExit() {
+    history.pushState(null, null, window.location.href);
+
+    window.addEventListener('popstate', function (event) {
+      const activeModal = document.querySelector('.modal-overlay.active');
+      if (activeModal && activeModal !== logoutConfirmModal) {
+        activeModal.classList.remove('active');
+        history.pushState(null, null, window.location.href);
+        return;
+      }
+
+      logoutConfirmModal.classList.add('active');
+      history.pushState(null, null, window.location.href);
+    });
+
+    cancelLogoutBtn.onclick = () => {
+      logoutConfirmModal.classList.remove('active');
+      history.pushState(null, null, window.location.href);
+    };
+
+    confirmLogoutBtn.onclick = () => {
+      executeLogout();
+    };
+  }
+
+  // Fitur Ganti Password
+  const changePasswordBtn = document.getElementById('changePasswordBtn');
+  const changePasswordModal = document.getElementById('changePasswordModal');
+  const closePasswordModal = document.getElementById('closePasswordModal');
+  const changePasswordForm = document.getElementById('changePasswordForm');
+  const submitPasswordBtn = document.getElementById('submitPasswordBtn');
+  const passwordError = document.getElementById('passwordError');
+
+  changePasswordBtn.addEventListener('click', () => {
+    changePasswordForm.reset();
+    passwordError.style.display = 'none';
+    changePasswordModal.classList.add('active');
+  });
+
+  closePasswordModal.addEventListener('click', () => {
+    changePasswordModal.classList.remove('active');
+  });
+
+  changePasswordModal.addEventListener('click', (e) => {
+    if (e.target === changePasswordModal) {
+      changePasswordModal.classList.remove('active');
+    }
+  });
+
+  changePasswordForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const oldPassword = document.getElementById('oldPassword').value;
+    const newPassword = document.getElementById('newPassword').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    const username = sessionStorage.getItem('unibis_username_key');
+
+    if (newPassword !== confirmPassword) {
+      passwordError.innerText = 'Konfirmasi password baru tidak cocok!';
+      passwordError.style.display = 'block';
+      return;
+    }
+
+    submitPasswordBtn.innerText = 'Menyimpan...';
+    submitPasswordBtn.disabled = true;
+    passwordError.style.display = 'none';
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify({
+        action: 'changePassword',
+        username: username,
+        oldPassword: oldPassword,
+        newPassword: newPassword
+      })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.status === 'success') {
+        alert('Password berhasil diubah! Silakan login ulang.');
+        executeLogout();
+      } else {
+        passwordError.innerText = data.message;
+        passwordError.style.display = 'block';
+      }
+    })
+    .catch(err => {
+      passwordError.innerText = 'Gagal terhubung ke server.';
+      passwordError.style.display = 'block';
+    })
+    .finally(() => {
+      submitPasswordBtn.innerText = 'Simpan Password';
+      submitPasswordBtn.disabled = false;
+    });
+  });
+</script>
+
+</body>
+</html>
